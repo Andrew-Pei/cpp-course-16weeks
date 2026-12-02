@@ -23,7 +23,12 @@
   ul.points li b { color:var(--accent); font-weight:600; }
   .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
   .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
-  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; margin-top:1.8rem; max-width:44em; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .codebox { position:relative; margin-top:1.8rem; max-width:44em; }
+  .codebox pre { margin-top:0; }
+  .codebox .copybtn { position:absolute; top:.55rem; right:.55rem; font-size:.78rem; padding:.3rem .7rem; border:1px solid var(--line); background:var(--bg); color:var(--muted); border-radius:5px; cursor:pointer; opacity:0; transition:opacity .2s; letter-spacing:.05em; }
+  .codebox:hover .copybtn { opacity:1; }
+  .codebox .copybtn:hover { color:var(--accent); border-color:var(--accent); }
   .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
   .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
   .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
@@ -72,6 +77,24 @@ int answer = rand() % 100 + 1;  // 1~100</pre></section>
     if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
     if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
   document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  // 滑轮翻页（带节流）
+  let wheelLock=false;
+  document.addEventListener('wheel',e=>{
+    if(wheelLock || Math.abs(e.deltaY)<20) return;
+    wheelLock=true; setTimeout(()=>wheelLock=false,450);
+    if(e.deltaY>0) show(cur+1); else show(cur-1);
+  },{passive:true});
+  // 代码块右上角复制按钮
+  document.querySelectorAll('pre').forEach(pre=>{
+    const box=document.createElement('div'); box.className='codebox';
+    pre.parentNode.insertBefore(box,pre); box.appendChild(pre);
+    const btn=document.createElement('button'); btn.className='copybtn'; btn.textContent='复制';
+    btn.onclick=e=>{ e.stopPropagation();
+      navigator.clipboard.writeText(pre.textContent).then(()=>{
+        btn.textContent='已复制'; setTimeout(()=>btn.textContent='复制',1500);
+      }); };
+    box.appendChild(btn);
+  });
   show(0);
 </script>
 </body>

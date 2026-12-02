@@ -64,9 +64,19 @@
     background: var(--soft); padding: .15em .45em; border-radius: 4px; font-size: .92em;
   }
   pre {
-    padding: 1.2rem 1.5rem; line-height: 1.7; margin-top: 1.6rem;
+    padding: 1.2rem 1.5rem; line-height: 1.7;
     max-width: 40em; border: 1px solid var(--line);
   }
+  .codebox { position: relative; margin-top: 1.6rem; max-width: 40em; }
+  .codebox pre { margin-top: 0; }
+  .codebox .copybtn {
+    position: absolute; top: .55rem; right: .55rem; font-size: .78rem;
+    padding: .3rem .7rem; border: 1px solid var(--line); background: var(--bg);
+    color: var(--muted); border-radius: 5px; cursor: pointer; opacity: 0;
+    transition: opacity .2s; letter-spacing: .05em;
+  }
+  .codebox:hover .copybtn { opacity: 1; }
+  .codebox .copybtn:hover { color: var(--accent); border-color: var(--accent); }
   .week {
     font-size: .95rem; letter-spacing: .3em; color: var(--accent);
     font-weight: 600; margin-bottom: 1.2rem;
@@ -382,6 +392,25 @@ cout &lt;&lt; "我叫" &lt;&lt; name &lt;&lt; "，今年" &lt;&lt; age &lt;&lt; 
   document.addEventListener('click', e => {
     if (e.target.closest('#nav')) return;
     show(cur + 1);
+  });
+  // 滑轮翻页（带节流）
+  let wheelLock = false;
+  document.addEventListener('wheel', e => {
+    if (wheelLock || Math.abs(e.deltaY) < 20) return;
+    wheelLock = true; setTimeout(() => wheelLock = false, 450);
+    if (e.deltaY > 0) show(cur + 1); else show(cur - 1);
+  }, { passive: true });
+  // 代码块右上角复制按钮
+  document.querySelectorAll('pre').forEach(pre => {
+    const box = document.createElement('div'); box.className = 'codebox';
+    pre.parentNode.insertBefore(box, pre); box.appendChild(pre);
+    const btn = document.createElement('button'); btn.className = 'copybtn'; btn.textContent = '复制';
+    btn.onclick = e => { e.stopPropagation();
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        btn.textContent = '已复制'; setTimeout(() => btn.textContent = '复制', 1500);
+      });
+    };
+    box.appendChild(btn);
   });
   show(0);
 </script>
