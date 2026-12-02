@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12周 · 数组应用：最值与排序 · 初一C++</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide.active { display:flex; }
+  .slide > * { animation:fadein .35s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
+  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  h1 .a,h2 .a { color:var(--accent); }
+  ul.points { list-style:none; }
+  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li b { color:var(--accent); font-weight:600; }
+  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
+  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; margin-top:1.8rem; max-width:44em; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
+  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
+  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
+  #nav button:hover { border-color:var(--accent); color:var(--accent); }
+  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="pager"></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
+<section class="slide cover"><div class="rule"></div><h1>数组应用：<br>最值与排序</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 12 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>下标从 0 开始</li><li>i < n 遍历数组</li><li>越界是隐蔽 bug</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>会用打擂台求最值</li><li>理解冒泡排序</li><li>会在数组里查找</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>求最大值：打擂台</h2><ul class="points"><li>先假设第一个是擂主，后面的逐个挑战</li><li>挑战成功就换人坐擂</li></ul><pre>int mx = a[0];
+for (int i = 1; i &lt; n; i++) {
+    if (a[i] &gt; mx) mx = a[i];
+}</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>查找：逐个比对</h2><ul class="points"><li>从头到尾比一遍，找到就记下位置</li><li>没找到也要输出"不存在"——这也是结果</li><li>找到后可以 break 提前结束</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>冒泡排序：大的往后沉</h2><ul class="points"><li>相邻两个比一比，顺序不对就交换</li><li>每一轮下来，最大的"冒"到末尾</li><li>重复 n-1 轮，全部有序</li></ul><pre>for (int i = 0; i &lt; n - 1; i++) {
+    for (int j = 0; j &lt; n - 1 - i; j++) {
+        if (a[j] &lt; a[j+1]) {   // &lt; 降序
+            int t = a[j];
+            a[j] = a[j+1];
+            a[j+1] = t;
+        }
+    }
+}</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>交换要借临时变量</h2><ul class="points"><li>直接 a[j] = a[j+1] 会把原值冲掉</li><li>先把 a[j] 存进 t，再互换，像两个杯子倒水要第三个杯子</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>输入 10 个成绩，从高到低排序输出</li><li>指出第一名和最后一名</li><li>在排序前先输出一遍，对比排序后</li></ul><div class="box"><span class="lb">提示</span>从高到低（降序）就让前面的"小"往后换：比较条件写 a[j] < a[j+1]。排序后 a[0] 是第一名。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>最值 = 打擂台</li><li>冒泡 = 相邻比较、交换</li><li>交换必须借临时变量</li></ul><div class="box"><span class="lb">下节预告</span>第 13 周《函数：把代码打包复用》</div></section>
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3周 · 输入与输出 · 初一C++</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide.active { display:flex; }
+  .slide > * { animation:fadein .35s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
+  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  h1 .a,h2 .a { color:var(--accent); }
+  ul.points { list-style:none; }
+  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li b { color:var(--accent); font-weight:600; }
+  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
+  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; margin-top:1.8rem; max-width:44em; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
+  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
+  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
+  #nav button:hover { border-color:var(--accent); color:var(--accent); }
+  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="pager"></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
+<section class="slide cover"><div class="rule"></div><h1>输入与输出</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 3 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>变量是四种类型的盒子</li><li>= 把右边装进左边</li><li>命名要见名知意</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>熟练使用 cout 输出</li><li>会用 cin 读取输入</li><li>做出第一个"会对话"的程序</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>cout：程序向屏幕说话</h2><ul class="points"><li><code>&lt;&lt;</code> 像链条，可以一直接下去</li><li>文字加双引号，数字直接写</li></ul><pre>cout &lt;&lt; &quot;我今年&quot;;
+cout &lt;&lt; 13 &lt;&lt; &quot;岁&quot; &lt;&lt; endl;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>cin：程序听用户讲话</h2><ul class="points"><li>程序会<b>停下来等你输入</b>，按回车继续</li><li>注意方向：输出是 &lt;&lt;，输入是 &gt;&gt;</li><li>cin 会自动把输入存进变量</li></ul><pre>int age;
+cin &gt;&gt; age;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>endl 与换行</h2><ul class="points"><li><code>endl</code> = 结束这一行，换到下一行</li></ul><pre>cout &lt;&lt; &quot;第一行&quot; &lt;&lt; endl;
+cout &lt;&lt; &quot;第二行&quot;;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>完整例子：自我介绍生成器</h2><ul class="points"><li>cin 一次也能读多个数据，用空格隔开输入</li></ul><pre>string name;
+int age;
+cin &gt;&gt; name &gt;&gt; age;
+cout &lt;&lt; &quot;我叫&quot; &lt;&lt; name
+     &lt;&lt; &quot;，今年&quot; &lt;&lt; age &lt;&lt; &quot;岁&quot;;</pre></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>做"自我介绍生成器"：输入姓名、年龄、爱好</li><li>程序输出完整的一段自我介绍</li><li>试试不输入直接回车，观察程序的反应</li></ul><div class="box"><span class="lb">提示</span>cin >> 可以连着写多个变量；别忘了先定义变量再使用。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>cout << 输出，cin >> 输入</li><li>两个符号方向相反</li><li>有了输入，程序才"活"了</li></ul><div class="box"><span class="lb">下节预告</span>第 4 周《运算符与表达式》</div></section>
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  show(0);
+</script>
+</body>
+</html>

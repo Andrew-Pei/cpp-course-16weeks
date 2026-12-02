@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第1周 · 初识编程与 C++ · 初一C++</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide.active { display:flex; }
+  .slide > * { animation:fadein .35s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
+  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  h1 .a,h2 .a { color:var(--accent); }
+  ul.points { list-style:none; }
+  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li b { color:var(--accent); font-weight:600; }
+  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
+  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; margin-top:1.8rem; max-width:44em; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
+  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
+  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
+  #nav button:hover { border-color:var(--accent); color:var(--accent); }
+  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="pager"></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
+<section class="slide cover"><div class="rule"></div><h1>初识编程与 C++</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 1 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>手机游戏、扫码点餐、无人机飞行的背后都是代码</li><li>学编程，就是学会指挥计算机做事</li><li>这学期，我们要亲手写出自己的程序</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>明白什么是程序</li><li>认识 C++ 这门语言</li><li>亲手运行第一个程序</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>什么是程序</h2><ul class="points"><li>程序 = 给计算机的<b>一步步指令</b></li><li>就像泡茶的步骤：烧水 → 放茶叶 → 倒水 → 等三分钟</li><li>用编程语言把指令写下来，就是写程序</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>编程能做什么</h2><ul class="points"><li>游戏、App、网站、机器人、无人机、AI……</li><li>我们社团的无人机编程挑战赛，飞行动作全靠代码</li><li>程序是唯一能把你想法<b>精确变成现实</b>的工具</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>认识 C++</h2><ul class="points"><li>诞生于 1979 年，运行速度极快</li><li>信息学奥赛（CSP）的官方语言</li><li>学会 C++，以后学 Python、Java 都会更快</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>第一个程序</h2><ul class="points"><li>先把代码照抄进 Dev-C++，下周再逐行解释</li><li><code>#include</code> 是引入"工具箱"</li><li><code>main</code> 是程序的大门，从这里开始执行</li><li>别忘了结尾的分号 <code>;</code></li></ul><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;你好，世界！&quot;;
+    return 0;
+}</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>编译与运行</h2><ul class="points"><li>计算机只懂机器语言，所以要<b>翻译</b>：编译</li><li>流程：写代码 → 编译 → 运行</li><li>Dev-C++ 按 F11 一键"编译+运行"</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>让屏幕说出你的名字</li><li>再输出一句自我介绍，比如"我爱打篮球"</li><li>运行成功后和同桌互相看看</li></ul><div class="box"><span class="lb">提示</span>把"你好，世界"换成自己的内容；引号必须用英文双引号，中文引号会报错。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>程序 = 一条条指令</li><li>C++ 写完要编译才能运行</li><li>第一个程序已经跑通了</li></ul><div class="box"><span class="lb">下节预告</span>第 2 周《变量：给数据安个家》</div></section>
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  show(0);
+</script>
+</body>
+</html>

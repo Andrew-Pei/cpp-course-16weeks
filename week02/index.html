@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2周 · 变量：给数据安个家 · 初一C++</title>
+<style>
+  :root { --bg:#fff; --fg:#1a1a1a; --muted:#888; --accent:#2563eb; --line:#e5e5e5; --soft:#f7f7f8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; background:var(--bg); color:var(--fg); }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif; overflow:hidden; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column; justify-content:center; padding:8vh 12vw; }
+  .slide.active { display:flex; }
+  .slide > * { animation:fadein .35s ease both; }
+  @keyframes fadein { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+  .kicker { font-size:1rem; letter-spacing:.25em; color:var(--muted); text-transform:uppercase; margin-bottom:2.2rem; }
+  h1 { font-size:3.4rem; font-weight:700; line-height:1.25; }
+  h2 { font-size:2.4rem; font-weight:700; line-height:1.3; margin-bottom:2.4rem; }
+  h1 .a,h2 .a { color:var(--accent); }
+  ul.points { list-style:none; }
+  ul.points li { font-size:1.35rem; line-height:1.7; margin-bottom:1.2rem; padding-left:1.8em; position:relative; }
+  ul.points li::before { content:""; position:absolute; left:0; top:.7em; width:.55em; height:.55em; background:var(--accent); border-radius:50%; }
+  ul.points li b { color:var(--accent); font-weight:600; }
+  .box { margin-top:2.4rem; padding:1.6rem 2rem; background:var(--soft); border-left:3px solid var(--accent); font-size:1.2rem; color:#444; line-height:1.8; max-width:44em; }
+  .box .lb { display:block; font-size:.85rem; letter-spacing:.2em; color:var(--accent); margin-bottom:.5rem; font-weight:600; }
+  pre { font-family:"JetBrains Mono","Cascadia Code",Consolas,monospace; background:var(--soft); border:1px solid var(--line); padding:1.2rem 1.5rem; line-height:1.75; margin-top:1.8rem; max-width:44em; font-size:1.05rem; border-radius:6px; white-space:pre-wrap; }
+  .week { font-size:.95rem; letter-spacing:.3em; color:var(--accent); font-weight:600; margin-bottom:1.2rem; }
+  .rule { width:4rem; height:4px; background:var(--accent); margin-bottom:2.4rem; }
+  .sub { margin-top:2.4rem; font-size:1.15rem; color:var(--muted); letter-spacing:.1em; }
+  #progress { position:fixed; top:0; left:0; height:3px; background:var(--accent); transition:width .3s; z-index:10; }
+  #pager { position:fixed; bottom:2rem; right:2.4rem; font-size:.85rem; color:var(--muted); letter-spacing:.1em; z-index:10; }
+  #nav { position:fixed; bottom:1.6rem; left:2.4rem; z-index:10; display:flex; gap:.6rem; }
+  #nav button { width:2.6rem; height:2.6rem; border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:1.1rem; cursor:pointer; border-radius:50%; }
+  #nav button:hover { border-color:var(--accent); color:var(--accent); }
+  @media (max-width:900px){ .slide{padding:6vh 7vw} h1{font-size:2.2rem} h2{font-size:1.8rem} ul.points li{font-size:1.1rem} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="pager"></div>
+<div id="nav"><button id="prev">←</button><button id="next">→</button></div>
+<section class="slide cover"><div class="rule"></div><h1>变量：<br>给数据安个家</h1><div class="sub">初一信息科技 · C++ 编程入门 · 第 2 周 / 16 周</div></section>
+<section class="slide"><div class="kicker">上节回顾</div><h2>上节课，我们学会了</h2><ul class="points"><li>cout << "你好" 可以输出文字</li><li>写完按 F11 编译并运行</li><li>每条语句结尾有分号</li></ul></section>
+<section class="slide"><div class="kicker">本节目标</div><h2>今天的三件事</h2><ul class="points"><li>理解变量是什么</li><li>认识 4 种常用类型</li><li>会定义、会修改变量</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>变量是一个盒子</h2><ul class="points"><li>内存里的一只<b>贴了名字的盒子</b></li><li>盒子的大小由类型决定</li><li>里面的数据随时可以换</li></ul></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>四种常用类型</h2><ul class="points"><li><code>int</code> 整数 · <code>double</code> 小数 · <code>char</code> 单个字符 · <code>string</code> 一段文字</li><li>char 用单引号，string 用双引号</li></ul><pre>int    age   = 13;
+double score = 98.5;
+char   grade = &#x27;A&#x27;;
+string name  = &quot;小明&quot;;</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>赋值与修改</h2><ul class="points"><li><code>=</code> 是"把右边装进左边"，不是数学里的等于</li><li>先声明，再使用</li></ul><pre>int a = 5;
+a = 10;   // 盒子里的 5 换成了 10
+int b = a + 3;  // b = 13</pre></section>
+<section class="slide"><div class="kicker">知识讲解</div><h2>命名规则</h2><ul class="points"><li>只能用字母、数字、下划线，<b>不能数字开头</b></li><li>见名知意：<code>age</code> 好懂，<code>a1</code> 天书</li><li>区分大小写：<code>Age</code> 和 <code>age</code> 是两只盒子</li></ul></section>
+<section class="slide"><div class="kicker">课堂练习</div><h2>动手：练起来</h2><ul class="points"><li>定义变量存下你的姓名、年龄、身高，并输出</li><li>把年龄改成 14，再输出一次</li><li>试着故意写错（数字开头命名），看看报错长什么样</li></ul><div class="box"><span class="lb">提示</span>姓名用 string，年龄用 int，身高用 double。故意犯错也是学习：读报错信息是程序员的日常。</div></section>
+<section class="slide"><div class="kicker">本周小结</div><h2>记住这三句</h2><ul class="points"><li>变量 = 有名字的盒子</li><li>int / double / char / string</li><li>= 是赋值，不是等于</li></ul><div class="box"><span class="lb">下节预告</span>第 3 周《输入与输出》</div></section>
+<script>
+  const slides=document.querySelectorAll('.slide'); let cur=0;
+  const pager=document.getElementById('pager'), bar=document.getElementById('progress');
+  function show(i){ cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    pager.textContent=(cur+1)+' / '+slides.length;
+    bar.style.width=((cur+1)/slides.length*100)+'%'; }
+  document.getElementById('next').onclick=()=>show(cur+1);
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1); });
+  document.addEventListener('click',e=>{ if(e.target.closest('#nav'))return; show(cur+1); });
+  show(0);
+</script>
+</body>
+</html>

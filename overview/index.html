@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>初一信息科技 · C++ 编程入门 · 16周课程</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #888888;
+    --accent: #2563eb;
+    --line: #e5e5e5;
+    --soft: #f7f7f8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg); }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8vh 12vw;
+  }
+  .slide.active { display: flex; }
+  .slide * { animation: fadein .35s ease both; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .kicker {
+    font-size: 1rem; letter-spacing: .25em; color: var(--muted);
+    text-transform: uppercase; margin-bottom: 2.2rem;
+  }
+  h1 { font-size: 3.6rem; font-weight: 700; line-height: 1.25; }
+  h2 { font-size: 2.6rem; font-weight: 700; line-height: 1.3; margin-bottom: 2.4rem; }
+  h1 .accent, h2 .accent { color: var(--accent); }
+  p.lead { font-size: 1.35rem; color: #555; line-height: 1.9; max-width: 46em; }
+
+  ul.points { list-style: none; }
+  ul.points li {
+    font-size: 1.4rem; line-height: 1.7; margin-bottom: 1.3rem;
+    padding-left: 1.8em; position: relative;
+  }
+  ul.points li::before {
+    content: ""; position: absolute; left: 0; top: .72em;
+    width: .55em; height: .55em; background: var(--accent); border-radius: 50%;
+  }
+  ul.points li b { color: var(--accent); font-weight: 600; }
+
+  .box {
+    margin-top: 2.6rem; padding: 1.6rem 2rem;
+    background: var(--soft); border-left: 3px solid var(--accent);
+    font-size: 1.2rem; color: #444; line-height: 1.8; max-width: 42em;
+  }
+  .box .label {
+    display: block; font-size: .85rem; letter-spacing: .2em;
+    color: var(--accent); margin-bottom: .5rem; font-weight: 600;
+  }
+  code, pre {
+    font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    background: var(--soft); padding: .15em .45em; border-radius: 4px; font-size: .92em;
+  }
+  pre {
+    padding: 1.2rem 1.5rem; line-height: 1.7; margin-top: 1.6rem;
+    max-width: 40em; border: 1px solid var(--line);
+  }
+  .week {
+    font-size: .95rem; letter-spacing: .3em; color: var(--accent);
+    font-weight: 600; margin-bottom: 1.2rem;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 3rem; margin-top: 1rem; }
+  .grid li { margin-bottom: 0; }
+
+  /* 封面 */
+  .cover { align-items: flex-start; }
+  .cover .rule { width: 4rem; height: 4px; background: var(--accent); margin-bottom: 2.4rem; }
+  .cover .sub { margin-top: 2.6rem; font-size: 1.15rem; color: var(--muted); letter-spacing: .1em; }
+
+  /* 周目录 */
+  .toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: .5rem; }
+  .toc .cell { border-top: 2px solid var(--line); padding-top: .9rem; }
+  .toc .cell .w { font-size: .8rem; color: var(--accent); letter-spacing: .15em; }
+  .toc .cell .t { font-size: 1.05rem; margin-top: .35rem; line-height: 1.5; }
+  .toc .cell.phase { border-top-color: var(--accent); }
+  .toc .cell.phase .w { color: var(--accent); font-weight: 700; }
+
+  /* 结尾 */
+  .end { align-items: flex-start; }
+
+  /* 进度与导航 */
+  #progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); transition: width .3s ease; z-index: 10; }
+  #pager {
+    position: fixed; bottom: 2rem; right: 2.4rem; font-size: .85rem;
+    color: var(--muted); letter-spacing: .1em; z-index: 10; user-select: none;
+  }
+  #nav {
+    position: fixed; bottom: 1.6rem; left: 2.4rem; z-index: 10; display: flex; gap: .6rem;
+  }
+  #nav button {
+    width: 2.6rem; height: 2.6rem; border: 1px solid var(--line); background: var(--bg);
+    color: var(--fg); font-size: 1.1rem; cursor: pointer; border-radius: 50%; transition: all .2s;
+  }
+  #nav button:hover { border-color: var(--accent); color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .slide { padding: 6vh 7vw; }
+    h1 { font-size: 2.4rem; } h2 { font-size: 1.9rem; }
+    ul.points li { font-size: 1.15rem; }
+    .toc { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div id="pager">1 / 1</div>
+<div id="nav">
+  <button id="prev" aria-label="上一页">←</button>
+  <button id="next" aria-label="下一页">→</button>
+</div>
+
+<!-- 1 封面 -->
+<section class="slide cover">
+  <div class="rule"></div>
+  <h1>C++ 编程入门<br><span class="accent">从一个分号开始</span></h1>
+  <div class="sub">初一信息科技 · 一学期 16 周 · 重庆八中</div>
+</section>
+
+<!-- 2 课程总览 -->
+<section class="slide">
+  <div class="kicker">课程地图</div>
+  <h2>四个阶段，一条主线</h2>
+  <div class="toc">
+    <div class="cell phase"><div class="w">第 1–4 周</div><div class="t">入门：认识程序、变量与输入输出</div></div>
+    <div class="cell phase"><div class="w">第 5–7 周</div><div class="t">分支：让程序学会做选择</div></div>
+    <div class="cell phase"><div class="w">第 8–10 周</div><div class="t">循环：让机器做重复的事</div></div>
+    <div class="cell phase"><div class="w">第 11–16 周</div><div class="t">进阶：数组、函数与综合项目</div></div>
+  </div>
+</section>
+
+<!-- 3 第1周 -->
+<section class="slide">
+  <div class="week">第 1 周</div>
+  <h2>初识编程与 C++</h2>
+  <ul class="points">
+    <li>什么是程序：告诉计算机<b>一步步怎么做</b></li>
+    <li>编程能做什么：游戏、App、机器人、AI 都靠代码驱动</li>
+    <li>认识 C++：运行快、用途广，信息学奥赛的官方语言</li>
+    <li>搭建环境：Dev-C++ / 在线 IDE，写下第一行代码</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>编译并运行第一个程序，让屏幕说出你的名字。</div>
+  <pre>cout &lt;&lt; "你好，世界！";</pre>
+</section>
+
+<!-- 4 第2周 -->
+<section class="slide">
+  <div class="week">第 2 周</div>
+  <h2>变量：给数据安个家</h2>
+  <ul class="points">
+    <li>变量是<b>存放数据的盒子</b>，盒子有类型、有名字</li>
+    <li>常用类型：<code>int</code> 整数、<code>double</code> 小数、<code>char</code> 字符、<code>string</code> 字符串</li>
+    <li>命名规则：见名知意，不能用关键字开头</li>
+    <li>赋值与修改：<code>=</code> 是"把右边装进左边"</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>用变量存下你的年龄、身高，再换一个新值。</div>
+</section>
+
+<!-- 5 第3周 -->
+<section class="slide">
+  <div class="week">第 3 周</div>
+  <h2>输入与输出</h2>
+  <ul class="points">
+    <li><code>cout</code> 输出：程序向屏幕"说话"</li>
+    <li><code>cin</code> 输入：程序听用户"讲话"</li>
+    <li>多个数据连着输出：<code>&lt;&lt;</code> 像链条一样接起来</li>
+    <li>有了输入，程序才从"死的"变成"活的"</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>写一个"自我介绍生成器"：输入姓名和年龄，输出完整的介绍。</div>
+  <pre>cin &gt;&gt; name &gt;&gt; age;
+cout &lt;&lt; "我叫" &lt;&lt; name &lt;&lt; "，今年" &lt;&lt; age &lt;&lt; "岁";</pre>
+</section>
+
+<!-- 6 第4周 -->
+<section class="slide">
+  <div class="week">第 4 周</div>
+  <h2>运算符与表达式</h2>
+  <ul class="points grid">
+    <li>算术运算：<code>+ - * / %</code></li>
+    <li>重点：<code>/</code> 整数除法会丢小数，<code>%</code> 取余数</li>
+    <li>比较运算：<code>&gt; &lt; == != &gt;= &lt;=</code>，结果是真或假</li>
+    <li>运算优先级：先乘除后加减，括号最优先</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>做一个"单位换算器"：输入秒数，换算成几分几秒（用 % 和 /）。</div>
+</section>
+
+<!-- 7 第5周 -->
+<section class="slide">
+  <div class="week">第 5 周</div>
+  <h2>if 语句：程序的十字路口</h2>
+  <ul class="points">
+    <li>if 的含义：<b>满足条件才做</b>，否则跳过</li>
+    <li>if–else：两条路必走其一</li>
+    <li>条件就是上一周学的"比较表达式"</li>
+    <li>常见错误：<code>==</code> 写成 <code>=</code>、漏掉大括号</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>输入考试成绩，≥60 输出"及格"，否则输出"继续努力"。</div>
+</section>
+
+<!-- 8 第6周 -->
+<section class="slide">
+  <div class="week">第 6 周</div>
+  <h2>多分支：else if 与 switch</h2>
+  <ul class="points">
+    <li>成绩等级：A / B / C / D，<b>else if 从上往下依次判断</b></li>
+    <li>判断顺序有讲究：范围条件要从大到小（或从小到大）排好</li>
+    <li>switch：按"值"分流，case + break 配套使用</li>
+    <li>逻辑运算符：<code>&amp;&amp;</code> 并且、<code>||</code> 或者、<code>!</code> 取反</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>完善成绩等级程序，并用逻辑运算符判断"是否同时及格且出勤达标"。</div>
+</section>
+
+<!-- 9 第7周 -->
+<section class="slide">
+  <div class="week">第 7 周</div>
+  <h2>分支综合与阶段小结</h2>
+  <ul class="points">
+    <li>嵌套 if：条件里还有条件，注意<b>缩进和配对</b></li>
+    <li>经典问题：判断闰年、判断三个数中的最大值</li>
+    <li>调试入门：看报错信息、加输出语句找问题</li>
+    <li>阶段练习课：把 1–6 周的知识串起来</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>写"BMI 健康计算器"：输入身高体重，计算并给出健康建议。</div>
+</section>
+
+<!-- 10 第8周 -->
+<section class="slide">
+  <div class="week">第 8 周</div>
+  <h2>for 循环：让机器做重复的事</h2>
+  <ul class="points">
+    <li>为什么需要循环：打印 1 到 100，总不能写 100 行</li>
+    <li>for 三要素：<code>初始值; 循环条件; 更新</code></li>
+    <li>跟踪变量 i 的变化：i = 0, 1, 2, …（用输出验证）</li>
+    <li>累加器模式：<code>sum = sum + i</code></li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>用循环求 1+2+…+100 的和；再算 1 到 N 中所有偶数之和。</div>
+</section>
+
+<!-- 11 第9周 -->
+<section class="slide">
+  <div class="week">第 9 周</div>
+  <h2>while 与 do-while</h2>
+  <ul class="points">
+    <li>while：先判断再执行，<b>条件不满足就停</b></li>
+    <li>do-while：先执行一次再判断，至少跑一轮</li>
+    <li>死循环原理与对策：循环里必须有让条件变化的语句</li>
+    <li>for / while 怎么选：知道次数用 for，不知道次数用 while</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>存钱问题：每年存 1000、年利率 3%，多少年后翻倍？</div>
+</section>
+
+<!-- 12 第10周 -->
+<section class="slide">
+  <div class="week">第 10 周</div>
+  <h2>循环进阶：嵌套与 break / continue</h2>
+  <ul class="points">
+    <li>循环嵌套：外层管"行"，内层管"列"</li>
+    <li>用循环打印图形：矩形、直角三角形、九九乘法表</li>
+    <li><code>break</code>：立刻跳出整个循环；<code>continue</code>：跳过本轮继续下一轮</li>
+    <li>穷举思想：把所有可能都试一遍，找出答案</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>打印九九乘法表；用穷举找出 100 以内所有水仙花数。</div>
+</section>
+
+<!-- 13 第11周 -->
+<section class="slide">
+  <div class="week">第 11 周</div>
+  <h2>数组：一排整齐的盒子</h2>
+  <ul class="points">
+    <li>数组的意义：存 50 个成绩，不用定义 50 个变量</li>
+    <li>定义与访问：<code>int a[50];</code>，下标从 <b>0</b> 开始</li>
+    <li>数组 + 循环是黄金搭档：一遍遍历全搞定</li>
+    <li>越界问题：下标 0 到 n-1，小心踩出界</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>输入 10 个成绩，输出平均分和高于平均分的人数。</div>
+</section>
+
+<!-- 14 第12周 -->
+<section class="slide">
+  <div class="week">第 12 周</div>
+  <h2>数组应用：最值与排序</h2>
+  <ul class="points">
+    <li>求最大值：先假设第一个是最大，再逐个挑战它</li>
+    <li>查找：数组里找目标值，输出位置</li>
+    <li>冒泡排序：相邻两个比一比、换一换，大的往后沉</li>
+    <li>用循环层数理解排序效率</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>把 10 个成绩从高到低排序输出，并找出第一名。</div>
+</section>
+
+<!-- 15 第13周 -->
+<section class="slide">
+  <div class="week">第 13 周</div>
+  <h2>函数：把代码打包复用</h2>
+  <ul class="points">
+    <li>函数是<b>有名字的代码块</b>：一次定义，到处调用</li>
+    <li>参数：给函数递材料；返回值：函数交回结果</li>
+    <li>写函数三步：想清楚输入 → 处理 → 返回什么</li>
+    <li>体会好处：主程序变短了，逻辑更清楚了</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>写函数 <code>max3(a,b,c)</code> 求三个数最大值；写 <code>isPrime(n)</code> 判断质数。</div>
+</section>
+
+<!-- 16 第14周 -->
+<section class="slide">
+  <div class="week">第 14 周</div>
+  <h2>综合项目：猜数字游戏</h2>
+  <ul class="points">
+    <li>需求分析：随机数、玩家猜、提示大了小了、计次数</li>
+    <li>用到的全是学过的知识：循环 + 分支 + 输入输出</li>
+    <li>随机数：<code>rand()</code> 与 <code>srand(time(0))</code></li>
+    <li>扩展挑战：限制次数、结束后评语、可以再来一局</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>完成完整可玩的猜数字游戏，同座互相试玩提意见。</div>
+</section>
+
+<!-- 17 第15周 -->
+<section class="slide">
+  <div class="week">第 15 周</div>
+  <h2>综合项目：自选题目 & 复习</h2>
+  <ul class="points">
+    <li>自选一个小程序：计算器、成绩管理、石头剪刀布……</li>
+    <li>要求：至少用上<b>循环、分支、函数</b>三样</li>
+    <li>完成"设计—编码—调试—展示"完整流程</li>
+    <li>梳理 16 周知识清单，查漏补缺</li>
+  </ul>
+  <div class="box"><span class="label">动手环节</span>完成自选项目，准备 2 分钟期末展示。</div>
+</section>
+
+<!-- 18 第16周 -->
+<section class="slide">
+  <div class="week">第 16 周</div>
+  <h2>期末展示与考核</h2>
+  <ul class="points">
+    <li>每人 2 分钟：演示作品 + 讲一段最得意的代码</li>
+    <li>考核构成：平时练习 40% + 阶段测试 30% + 期末作品 30%</li>
+    <li>同学互评：找出你最喜欢的三个作品</li>
+    <li>延伸方向：信息学竞赛、Python、App 开发……</li>
+  </ul>
+  <div class="box"><span class="label">寄语</span>编程学到的不是语法，是把大问题拆成小问题的能力。</div>
+</section>
+
+<!-- 19 结尾 -->
+<section class="slide end">
+  <div class="rule" style="width:4rem;height:4px;background:var(--accent);margin-bottom:2.4rem;"></div>
+  <h1>16 周后，<br><span class="accent">你写的代码替你说话。</span></h1>
+  <p class="lead" style="margin-top:2rem;">每一周都动手，每一次都运行成功一次。</p>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let cur = 0;
+  const pager = document.getElementById('pager');
+  const bar = document.getElementById('progress');
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+    pager.textContent = (cur + 1) + ' / ' + slides.length;
+    bar.style.width = ((cur + 1) / slides.length * 100) + '%';
+  }
+  document.getElementById('next').onclick = () => show(cur + 1);
+  document.getElementById('prev').onclick = () => show(cur - 1);
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+    if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  document.addEventListener('click', e => {
+    if (e.target.closest('#nav')) return;
+    show(cur + 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
