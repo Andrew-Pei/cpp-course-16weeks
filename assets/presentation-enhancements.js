@@ -37,7 +37,7 @@
 
   // A click used to advance a slide even while the learner selected code to copy.
   document.addEventListener('click', event => {
-    if (event.target.closest('pre, code, a, button, input, textarea, select, label')) {
+    if (event.target.closest('pre, code, a, input, textarea, select, label')) {
       event.stopPropagation();
     }
   }, true);
