@@ -1,0 +1,15 @@
+/* Shared accessibility and touch affordances. */
+#nav button:focus-visible, .copybtn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+#nav button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+@media (hover: none) {
+  .codebox .copybtn { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
