@@ -390,6 +390,11 @@ cout &lt;&lt; "我叫" &lt;&lt; name &lt;&lt; "，今年" &lt;&lt; age &lt;&lt; 
     if (e.key === 'Home') show(0);
     if (e.key === 'End') show(slides.length - 1);
   });
+  document.addEventListener('keydown', e => {
+    if (e.key.toLowerCase() !== 'f') return;
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.();
+  });
   document.addEventListener('click', e => {
     if (e.target.closest('#nav')) return;
     show(cur + 1);
