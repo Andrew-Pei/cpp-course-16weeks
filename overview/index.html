@@ -382,8 +382,8 @@ cout &lt;&lt; "我叫" &lt;&lt; name &lt;&lt; "，今年" &lt;&lt; age &lt;&lt; 
     pager.textContent = (cur + 1) + ' / ' + slides.length;
     bar.style.width = ((cur + 1) / slides.length * 100) + '%';
   }
-  document.getElementById('next').onclick = () => show(cur + 1);
-  document.getElementById('prev').onclick = () => show(cur - 1);
+  document.getElementById('next').onclick = e => { e.stopPropagation(); show(cur + 1); };
+  document.getElementById('prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
   document.addEventListener('keydown', e => {
     if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
     if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
